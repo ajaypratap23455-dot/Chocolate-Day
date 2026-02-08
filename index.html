@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Chocolate Day Celebration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Dancing+Script&display=swap"
+        rel="stylesheet"> <!-- Premium fonts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- For confetti -->
+    <style>
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #2C1810, #8B4513, #FFD700, #FFF8DC);
+            color: #FFF;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            transition: opacity 1s ease;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="%23FFD700" opacity="0.1"/><rect width="100" height="100" fill="url(%23velvet)" opacity="0.05"/><defs><pattern id="velvet" patternUnits="userSpaceOnUse" width="20" height="20"><rect width="20" height="20" fill="%232C1810"/><circle cx="10" cy="10" r="1" fill="%23FFD700"/></pattern></defs></svg>') repeat;
+            pointer-events: none;
+        }
+
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: #FF69B4;
+            font-size: 2rem;
+            animation: float 10s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        .entry-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            position: absolute;
+            top: 0;
+            z-index: 10;
+            transition: opacity 1s ease;
+        }
+
+        .entry-page.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .entry-page h1 {
+            font-size: 3rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7), 0 0 20px #FFD700;
+            margin-bottom: 20px;
+        }
+
+        .entry-page input {
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid #FFD700;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #2C1810;
+            margin-bottom: 20px;
+            width: 250px;
+            text-align: center;
+        }
+
+        .entry-page button {
+            background: linear-gradient(45deg, #C0392B, #E74C3C, #FFD700);
+            color: white;
+            border: 2px solid #FFD700;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+        }
+
+        .entry-page button:hover {
+            transform: scale(1.1);
+        }
+
+        .main-content {
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .main-content.show {
+            opacity: 1;
+        }
+
+        h1 {
+            font-size: 4rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7), 0 0 20px #FFD700;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        button {
+            background: linear-gradient(45deg, #C0392B, #E74C3C, #FFD700);
+            color: white;
+            border: 2px solid #FFD700;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            filter: drop-shadow(0 0 10px #FFD700);
+            /* Glowing effect */
+        }
+
+        .counter {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .chocolate-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            max-width: 1000px;
+        }
+
+        .chocolate {
+            width: 150px;
+            height: 180px;
+            background: linear-gradient(45deg, #8B4513, #A0522D, #D2691E);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.1);
+            transition: transform 0.4s ease, opacity 0.4s ease, box-shadow 0.4s;
+            position: relative;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        .chocolate img {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-bottom: 10px;
+            transition: transform 0.3s;
+        }
+
+        .chocolate:hover img {
+            transform: scale(1.1);
+        }
+
+        .chocolate .name {
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .chocolate:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .chocolate.eaten {
+            transform: scale(0) rotate(360deg);
+            opacity: 0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 20;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(45deg, #FFF8DC, #FFD700);
+            color: #2C1810;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+        }
+
+        .modal-content p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            background: linear-gradient(45deg, #C0392B, #E74C3C);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 60px;
+            font-size: 1rem;
+            opacity: 0.9;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hearts" id="heartsContainer"></div> <!-- Floating hearts -->
+    <div class="entry-page" id="entryPage">
+        <h1>Enter Your Name for a Sweet Surprise 💌</h1>
+        <input type="text" id="userName" placeholder="Your Name" required>
+        <button id="enterBtn">Enter the Chocolate World</button>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <h1 id="greeting">Happy Chocolate Day! 🍫✨</h1>
+        <div class="buttons">
+            <button id="showChocolates">Unwrap Premium Chocolates</button>
+            <button id="showLetters">Read Love Letters 💌</button>
+            <button id="showShayari">Read Shayari 💖</button>
+            <button id="sendKiss">Send a Virtual Kiss 😘</button>
+        </div>
+        <div class="counter" id="counter">Chocolates Eaten: 0</div>
+        <div class="chocolate-container" id="chocolateContainer"></div>
+        <footer>Indulge in the finest – each click is a bite of luxury! ❤️</footer>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="lettersModal">
+        <div class="modal-content">
+            <span class="close" id="closeLetters">&times;</span>
+            <h2>Romantic Love Letters</h2>
+            <div id="lettersContent"></div>
+            <button class="back-btn" id="backLetters">Back</button>
+        </div>
+    </div>
+
+    <div class="modal" id="shayariModal">
+        <div class="modal-content">
+            <span class="close" id="closeShayari">&times;</span>
+            <h2>Romantic Shayari</h2>
+            <p>तेरी मुस्कान की मिठास, चॉकलेट से कम नहीं,<br>तेरे प्यार में खोकर, जीना है यूं ही।<br>🍫❤️</p>
+            <p>Your love is like chocolate, sweet and divine,<br>In your arms, I find my heart's true shrine.<br>💖</p>
+            <p>चॉकलेट की तरह मीठा है तेरा प्यार,<br>हर लम्हा बिताना चाहूं तेरे साथ।<br>🍫💕</p>
+            <p>तेरे बिना जीवन अधूरा, चॉकलेट जैसी मीठी यादें,<br>तेरे साथ हर पल खास, प्यार की यह कहानी।<br>💋🍫</p>
+            <p>Love's embrace, like melted chocolate so fine,<br>Your touch ignites a fire, forever mine.<br>❤️🔥</p>
+            <p>चॉकलेट की गोद में खो जाएं, तेरे प्यार की मस्तानी,<br>हर दिल की धड़कन में बस तू, मेरी जान।<br>💖🍫</p>
+            <p>In your eyes, I see the sweetest delight,<br>Like chocolate dreams that last through the night.<br>😘</p>
+            <button class="back-btn" id="backShayari">Back</button>
+        </div>
+    </div>
+
+    <audio id="crunchSound" preload="auto">
+        <source src="chocolate-crunch.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="bgMusic" loop preload="auto">
+        <source src="romantic-music.mp3" type="audio/mpeg"> <!-- Add a free romantic music file -->
+    </audio>
+
+    <script>
+        const entryPage = document.getElementById('entryPage');
+        const mainContent = document.getElementById('mainContent');
+        const enterBtn = document.getElementById('enterBtn');
+        const userNameInput = document.getElementById('userName');
+        const greeting = document.getElementById('greeting');
+        const showButton = document.getElementById('showChocolates');
+        const container = document.getElementById('chocolateContainer');
+        const counter = document.getElementById('counter');
+        const crunchSound = document.getElementById('crunchSound');
+        const bgMusic = document.getElementById('bgMusic');
+        const lettersModal = document.getElementById('lettersModal');
+        const shayariModal = document.getElementById('shayariModal');
+        const showLetters = document.getElementById('showLetters');
+        const showShayari = document.getElementById('showShayari');
+        const sendKiss = document.getElementById('sendKiss');
+        const closeLetters = document.getElementById('closeLetters');
+        const closeShayari = document.getElementById('closeShayari');
+        const backLetters = document.getElementById('backLetters');
+        const backShayari = document.getElementById('backShayari');
+        const lettersContent = document.getElementById('lettersContent');
+        const heartsContainer = document.getElementById('heartsContainer');
+        let userName = '';
+        let eatenCount = 0;
+
+        // Floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            heartsContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+        setInterval(createHeart, 2000); // Hearts every 2 seconds
+
+        // Entry page logic with validation
+        enterBtn.addEventListener('click', () => {
+            if (!userNameInput.value.trim()) {
+                alert("Please enter your name to proceed!");
+                return;
+            }
+            userName = userNameInput.value.trim();
+            greeting.textContent = `Happy Chocolate Day, ${userName}! 🍫✨`;
+            entryPage.classList.add('hidden');
+            mainContent.classList.add('show');
+            bgMusic.play(); // Start romantic music
+        });
+
+        // Chocolate array (expanded to 10)
+        const chocolates = [
+            { name: 'Dairy Milk', image: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=100&h=100&fit=crop' },
+            { name: 'KitKat', image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=100&h=100&fit=crop' },
+            { name: 'Snickers', image: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=100&h=100&fit=crop' },
+            { name: 'Hershey', image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=100&h=100&fit=crop' },
+            { name: 'Ferrero Rocher', image: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=100&h=100&fit=crop' },
+            { name: 'Cadbury', image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=100&h=100&fit=crop' },
+            { name: 'Godiva', image: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=100&h=100&fit=crop' },
+            { name: 'Lindt', image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=100&h=100&fit=crop' },
+            { name: 'Toblerone', image: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=100&h=100&fit=crop' },
+            { name: 'Nestle', image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=100&h=100&fit=crop' }
+        ];
+
+        showButton.addEventListener('click', () => {
+            container.innerHTML = '';
+            eatenCount = 0;
+            counter.textContent = `Chocolates Eaten: ${eatenCount}`;
+            chocolates.forEach(choco => {
+                const chocoDiv = document.createElement('div');
+                chocoDiv.className = 'chocolate';
+                chocoDiv.innerHTML = `
+                <img src="${choco.image}" alt="${choco.name}">
+                <div class="name">${choco.name}</div>
+            `;
+                chocoDiv.addEventListener('click', () => {
+                    chocoDiv.classList.add('eaten');
+                    crunchSound.play();
+                    confetti({ particleCount: 50, spread: 70, origin: { y: 0.6 } });
+                    eatenCount++;
+                    counter.textContent = `Chocolates Eaten: ${eatenCount}`;
+                    setTimeout(() => chocoDiv.remove(), 400);
+                });
+                container.appendChild(chocoDiv);
+            });
+        });
+
+        // Modal logic with personalized letters
+        showLetters.addEventListener('click', () => {
+            lettersContent.innerHTML = `
+            <p>Dear ${userName},<br><br>Just like the finest chocolate, your love melts my heart. Every bite of sweetness reminds me of your smile. Happy Chocolate Day! 🍫❤️<br><br>And I love you, ${userName},<br>Your Sweetheart</p>
+            <p>Dear ${userName},<br><br>In the world of chocolates, you're the rarest truffle – rich, indulgent, and utterly irresistible. Let's share this day of love and sweetness. 💋<br><br>And I love you, ${userName},<br>Your Chocolate Lover</p>
+            <p>Dear ${userName},<br><br>Your love is like a chocolate bar – smooth, sweet, and addictive. I can't get enough of you. Happy Chocolate Day! 🍫💕<br><br>And I love you, ${userName},<br>Your Admirer</p>
+            <p>Dear ${userName},<br><br>Every moment with you is like unwrapping a chocolate – full of joy and delight. I cherish you more than words can say. ❤️🍫<br><br>And I love you, ${userName},<br>Your Devoted</p>
+        `;
+            lettersModal.classList.add('show');
+        });
+        showShayari.addEventListener('click', () => {
+            shayariModal.classList.add('show');
+        });
+        sendKiss.addEventListener('click', () => {
+            alert(`A virtual kiss sent to ${userName}! 😘❤️`);
+            confetti({ particleCount: 100, spread: 100, origin: { y: 0.6 } });
+        });
+        closeLetters.addEventListener('click', () => {
+            lettersModal.classList.remove('show');
+        });
+        closeShayari.addEventListener('click', () => {
+            shayariModal.classList.remove('show');
+        });
+        backLetters.addEventListener('click', () => {
+            lettersModal.classList.remove('show');
+        });
+        backShayari.addEventListener('click', () => {
+            shayariModal.classList.remove('show');
+        });
+    </script>
+</body>
+
+</html>
